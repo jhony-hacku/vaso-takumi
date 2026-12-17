@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón secundario, con la misma inclinación que start_shape -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp" android:height="56dp"
+    android:viewportWidth="112" android:viewportHeight="56">
+    <path android:fillColor="#FF2A313B" android:pathData="M14,0 L112,0 L98,56 L0,56 Z" />
+</vector>

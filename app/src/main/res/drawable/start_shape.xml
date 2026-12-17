@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón inclinado, rojo con filo blanco -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="336dp" android:height="56dp"
+    android:viewportWidth="336" android:viewportHeight="56">
+    <path android:fillColor="#FFD7141A" android:pathData="M14,0 L316,0 L302,56 L0,56 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M322,0 L328,0 L314,56 L308,56 Z" />
+    <path android:fillColor="#80FFFFFF" android:pathData="M333,0 L336,0 L322,56 L319,56 Z" />
+</vector>

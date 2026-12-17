@@ -2,6 +2,7 @@
 <resources>
     <color name="bg">#FF101318</color>
     <color name="accent">#FFFFB300</color>
+    <color name="red">#FFD7141A</color>
     <color name="text">#FFECEFF1</color>
     <color name="muted">#99ECEFF1</color>
 

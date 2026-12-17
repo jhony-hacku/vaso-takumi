@@ -7,8 +7,10 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.View
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import kotlin.math.roundToInt
 
@@ -31,7 +33,12 @@ class GlassActivity : Activity(), SensorEventListener {
     private lateinit var glass: GlassView
     private lateinit var gForce: GForceView
     private lateinit var statusText: TextView
-    private lateinit var statsText: TextView
+    private lateinit var rankPortrait: ImageView
+    private lateinit var rankName: TextView
+    private lateinit var waterValue: TextView
+    private lateinit var spilledValue: TextView
+    private lateinit var timesValue: TextView
+    private var shownRank: Level? = null
 
     private var level = Level.IGGY
     private var lastAccelNs = 0L
@@ -47,12 +54,19 @@ class GlassActivity : Activity(), SensorEventListener {
         level = Level.at(intent.getIntExtra(EXTRA_LEVEL, 0))
         physics = SloshPhysics(level.fill)
 
+        findViewById<TougeView>(R.id.touge).clearCenter = true
         glass = findViewById(R.id.glass)
         glass.physics = physics
         gForce = findViewById(R.id.gForce)
         gForce.physics = physics
         statusText = findViewById(R.id.statusText)
-        statsText = findViewById(R.id.statsText)
+        rankPortrait = findViewById(R.id.rankPortrait)
+        rankName = findViewById(R.id.rankName)
+        waterValue = findViewById(R.id.waterValue)
+        spilledValue = findViewById(R.id.spilledValue)
+        timesValue = findViewById(R.id.timesValue)
+        findViewById<TextView>(R.id.levelChip).text =
+            getString(R.string.level_chip, level.ordinal + 1, getString(level.nameRes))
 
         sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         accel = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
@@ -68,7 +82,10 @@ class GlassActivity : Activity(), SensorEventListener {
 
         updateHud(force = true)
         if (accel == null) statusText.setText(R.string.no_accelerometer)
-        else if (gyro == null) statsText.setText(R.string.no_gyroscope)
+        else if (gyro == null) findViewById<TextView>(R.id.noticeText).apply {
+            setText(R.string.no_gyroscope)
+            visibility = View.VISIBLE
+        }
     }
 
     override fun onResume() {
@@ -122,18 +139,30 @@ class GlassActivity : Activity(), SensorEventListener {
             else if (physics.spilledMl < Level.TOLERANCE_ML) 0xFF69F0AE.toInt()
             else 0xFFFFB300.toInt()
         )
+        waterValue.text = getString(R.string.percent_value, (physics.fillFraction * 100).roundToInt())
+        spilledValue.text = getString(R.string.ml_value, physics.spilledMl.roundToInt())
+        timesValue.text = physics.spillEvents.toString()
+        updateRank()
+    }
+
+    /** Cara y nombre del piloto al que se parece tu manejo hasta ahora. */
+    private fun updateRank() {
         // Con el carro quieto todavía no hay manejo que clasificar
-        val notDriven = physics.maxLateralG < MIN_G_TO_RANK && physics.spilledMl < Level.TOLERANCE_ML
-        val rank = if (notDriven) getString(R.string.rank_pending)
-        else getString(level.classify(physics.spilledMl).nameRes)
-        statsText.text = getString(R.string.rank_format, getString(level.nameRes), rank) + "\n" + getString(
-            R.string.stats_format,
-            (physics.fillFraction * 100).roundToInt(),
-            physics.spilledMl.roundToInt(),
-            physics.spillEvents,
-            physics.lateralG,
-            physics.maxLateralG
-        )
+        val pending = physics.maxLateralG < MIN_G_TO_RANK && physics.spilledMl < Level.TOLERANCE_ML
+        val rank = level.classify(physics.spilledMl)
+        rankName.setText(if (pending) R.string.rank_pending else rank.nameRes)
+        rankPortrait.imageAlpha = if (pending) 110 else 255
+
+        if (rank != shownRank) {
+            val changed = shownRank != null
+            shownRank = rank
+            rankPortrait.setImageDrawable(CharacterArt.load(this, rank))
+            if (changed) {
+                rankPortrait.scaleX = 1.3f
+                rankPortrait.scaleY = 1.3f
+                rankPortrait.animate().scaleX(1f).scaleY(1f).setDuration(250).start()
+            }
+        }
     }
 
     companion object {

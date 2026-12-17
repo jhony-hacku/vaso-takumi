@@ -1,4 +1,4 @@
-# Vaso de Takumi 🥤
+# Vaso de Takumi
 
 App de Android inspirada en **Initial D**. En la serie, Takumi Fujiwara baja el monte Akina
 entregando tofu con un vaso de agua en el carro, y tiene que llegar sin regar ni una gota.
@@ -9,7 +9,7 @@ ser tan brusco al manejar**: frenar progresivo, acelerar con calma y entrar limp
 Si el agua se riega, fuiste brusco.
 
 <p>
-  <img src="docs/menu.png" width="240" alt="Menú con los 6 niveles">
+  <img src="docs/menu.png" width="240" alt="Menú con el personaje elegido y los 6 niveles">
   <img src="docs/curva.png" width="240" alt="Vaso inclinado en una curva a la izquierda">
   <img src="docs/regando.png" width="240" alt="Vaso regándose al acelerar en curva">
 </p>
@@ -43,7 +43,7 @@ Empiezas clasificado en el nivel que elegiste y bajas uno por cada 15 ml regados
 2. Elige un nivel y toca **Arrancar** con el carro quieto: esa posición se toma como el vaso derecho.
 3. Maneja suave y, al parar, mira cómo te fue.
 
-## ⚠️ Seguridad
+## Seguridad
 
 No mires ni toques el celular mientras manejas: revisa el resultado con el carro detenido.
 La app es para manejar más suave, no para correr. Respeta los límites de velocidad y las normas de
@@ -56,6 +56,12 @@ Abre la carpeta del proyecto y ejecútala en un celular con Android 8.0 o superi
 (el giroscopio es opcional, pero mejora el movimiento del agua).
 
 Está hecha en Kotlin, sin dependencias externas en la app.
+
+## Cambiar las imágenes de los personajes
+
+Los retratos incluidos son ilustraciones propias. Para usar tus imágenes, ponlas en
+`app/src/main/assets/personajes/` con el nombre del personaje en minúsculas (`takumi.png`, `bunta.jpg`…)
+y vuelve a compilar. Sirven `.png`, `.jpg` y `.webp`; se ven mejor en PNG con fondo transparente.
 
 ---
 

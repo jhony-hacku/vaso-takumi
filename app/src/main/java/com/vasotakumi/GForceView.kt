@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
 import kotlin.math.PI
@@ -48,7 +49,7 @@ class GForceView @JvmOverloads constructor(
     private val textPaint = fill(0x99ECEFF1.toInt()).apply { textSize = 11 * dp }
     private val valuePaint = fill(0xFFECEFF1.toInt()).apply {
         textSize = 15 * dp
-        isFakeBoldText = true
+        typeface = Typeface.create("sans-serif-black", Typeface.ITALIC)
     }
     private val scalePaint = fill(0x80ECEFF1.toInt()).apply { textSize = 9 * dp }
 
@@ -67,6 +68,8 @@ class GForceView @JvmOverloads constructor(
 
     private val brakeLabel = context.getString(R.string.g_brake)
     private val accelLabel = context.getString(R.string.g_accel)
+    private val nowLabel = context.getString(R.string.g_now)
+    private val maxLabel = context.getString(R.string.g_max)
     private val leftTurnLabel = context.getString(R.string.g_left_turn)
     private val rightTurnLabel = context.getString(R.string.g_right_turn)
 
@@ -157,6 +160,10 @@ class GForceView @JvmOverloads constructor(
         val k = clampFactor(p.gX, p.gZ) * unit
         canvas.drawCircle(cx + p.gX * k, cy + p.gZ * k, 9 * dp, dotPaint)
         canvas.drawCircle(cx + p.gX * k, cy + p.gZ * k, 9 * dp, dotEdge)
+
+        // Fuerza total en las esquinas, que quedan libres
+        label(canvas, nowLabel, g, 20 * dp, 14 * dp, Paint.Align.LEFT)
+        label(canvas, maxLabel, p.maxLateralG, width - 20 * dp, 14 * dp, Paint.Align.RIGHT)
 
         // Máximo en cada sentido
         label(canvas, brakeLabel, maxBrake, cx, cy - r - 22 * dp, Paint.Align.CENTER)
